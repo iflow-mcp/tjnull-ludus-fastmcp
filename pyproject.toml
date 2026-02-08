@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ludus-fastmcp"
+name = "iflow-mcp_tjnull-ludus-fastmcp"
 version = "1.0.0"
 description = "FastMCP 2.0 server for Ludus cyber range automation with AI integration - 157 tools for custom templates, range management, and more"
 readme = "README.md"

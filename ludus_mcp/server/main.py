@@ -39,15 +39,17 @@ def get_client() -> LudusAPIClient:
     if _client is None:
         settings = get_settings()
 
-        # Validate configuration
-        if not settings.ludus_api_url:
-            raise RuntimeError(
-                "LUDUS_API_URL is not set. Please configure it in your .env file or environment."
-            )
-        if not settings.ludus_api_key:
-            raise RuntimeError(
-                "LUDUS_API_KEY is not set. Please configure it in your .env file or environment."
-            )
+        # Validate configuration (skip in test mode)
+        test_mode = os.environ.get("LUDUS_TEST_MODE", "").lower() in ("true", "1", "yes")
+        if not test_mode:
+            if not settings.ludus_api_url:
+                raise RuntimeError(
+                    "LUDUS_API_URL is not set. Please configure it in your .env file or environment."
+                )
+            if not settings.ludus_api_key:
+                raise RuntimeError(
+                    "LUDUS_API_KEY is not set. Please configure it in your .env file or environment."
+                )
 
         _client = LudusAPIClient()
 
